@@ -4,6 +4,7 @@
 
 ![Profile Views](https://komarev.com/ghpvc/?username=anabrata&label=Profile+Views&color=8A2BE2&style=for-the-badge)
 ![GitHub Followers](https://img.shields.io/github/followers/anabrata?label=Followers&style=for-the-badge&color=8A2BE2&logo=github)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/abheroism)
 [![YouTube](https://img.shields.io/badge/YouTube-%23FF0000.svg?style=for-the-badge&logo=YouTube&logoColor=white)](https://youtube.com/@glitches_in_science)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/abheroism0s)
 
