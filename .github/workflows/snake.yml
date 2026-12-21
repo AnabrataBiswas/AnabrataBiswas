@@ -1,126 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 692 170" width="100%">
-  <defs>
-    <pattern id="grid" x="24" y="24" width="18" height="18" patternUnits="userSpaceOnUse">
-      <rect width="14" height="14" rx="3" fill="#161b22"/>
-    </pattern>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
+name: Generate Snake
 
-  <!-- Outer Dark Box -->
-  <rect x="1" y="1" width="690" height="168" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
-  <rect x="24" y="24" width="644" height="122" fill="url(#grid)"/>
+on:
+  schedule:
+    - cron: "0 */12 * * *"   # refresh twice a day
 
-  <!-- Background Contribution Dots -->
-  <g>
-    <rect x="42" y="24" width="14" height="14" rx="3" fill="#0e4429"/>
-    <rect x="96" y="24" width="14" height="14" rx="3" fill="#006d32"/>
-    <rect x="150" y="24" width="14" height="14" rx="3" fill="#0e4429"/>
-    <rect x="348" y="24" width="14" height="14" rx="3" fill="#006d32"/>
-    <rect x="420" y="24" width="14" height="14" rx="3" fill="#0e4429"/>
-    <rect x="618" y="42" width="14" height="14" rx="3" fill="#006d32"/>
-    <rect x="96" y="78" width="14" height="14" rx="3" fill="#0e4429"/>
-    <rect x="150" y="60" width="14" height="14" rx="3" fill="#006d32"/>
-    <rect x="204" y="96" width="14" height="14" rx="3" fill="#0e4429"/>
-    <rect x="258" y="60" width="14" height="14" rx="3" fill="#006d32"/>
-    <rect x="294" y="42" width="14" height="14" rx="3" fill="#0e4429"/>
-    <rect x="330" y="114" width="14" height="14" rx="3" fill="#006d32"/>
-    <rect x="366" y="78" width="14" height="14" rx="3" fill="#0e4429"/>
-    <rect x="420" y="42" width="14" height="14" rx="3" fill="#006d32"/>
-    <rect x="456" y="60" width="14" height="14" rx="3" fill="#0e4429"/>
-    <rect x="492" y="42" width="14" height="14" rx="3" fill="#006d32"/>
-    <rect x="546" y="96" width="14" height="14" rx="3" fill="#0e4429"/>
-    <rect x="582" y="60" width="14" height="14" rx="3" fill="#006d32"/>
-    <rect x="618" y="96" width="14" height="14" rx="3" fill="#0e4429"/>
-    <rect x="636" y="60" width="14" height="14" rx="3" fill="#006d32"/>
-    <rect x="42" y="96" width="14" height="14" rx="3" fill="#0e4429"/>
-    <rect x="132" y="132" width="14" height="14" rx="3" fill="#006d32"/>
-    <rect x="276" y="132" width="14" height="14" rx="3" fill="#0e4429"/>
-    <rect x="492" y="132" width="14" height="14" rx="3" fill="#006d32"/>
-  </g>
+  workflow_dispatch:          # lets you run it manually
+  push:
+    branches:
+      - main
 
-  <!-- Edible Bright Green Dots -->
-  <g>
-    <rect x="132" y="42" width="14" height="14" rx="3" fill="#39d353"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.0312;0.0362;0.5112;0.5312;1"/></rect>
-    <rect x="78" y="114" width="14" height="14" rx="3" fill="#26a641"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.0750;0.0800;0.5550;0.5750;1"/></rect>
-    <rect x="186" y="132" width="14" height="14" rx="3" fill="#39d353"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.1188;0.1238;0.5988;0.6188;1"/></rect>
-    <rect x="204" y="60" width="14" height="14" rx="3" fill="#26a641"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.1625;0.1675;0.6425;0.6625;1"/></rect>
-    <rect x="258" y="24" width="14" height="14" rx="3" fill="#39d353"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.2063;0.2113;0.6863;0.7063;1"/></rect>
 
-    <rect x="312" y="114" width="14" height="14" rx="3" fill="#39d353"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.2813;0.2863;0.7613;0.7813;1"/></rect>
-    <rect x="384" y="60" width="14" height="14" rx="3" fill="#26a641"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.3250;0.3300;0.8050;0.8250;1"/></rect>
-    <rect x="474" y="24" width="14" height="14" rx="3" fill="#39d353"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.3688;0.3738;0.8488;0.8688;1"/></rect>
-    <rect x="438" y="114" width="14" height="14" rx="3" fill="#26a641"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.4125;0.4175;0.8925;0.9125;1"/></rect>
-    <rect x="546" y="132" width="14" height="14" rx="3" fill="#39d353"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.4563;0.4613;0.9363;0.9563;1"/></rect>
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Generate snake from contribution graph
 
-    <rect x="582" y="24" width="14" height="14" rx="3" fill="#39d353"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0313;0.0513;0.5313;0.5363;1"/></rect>
-    <rect x="654" y="78" width="14" height="14" rx="3" fill="#26a641"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0750;0.0950;0.5750;0.5800;1"/></rect>
-    <rect x="600" y="114" width="14" height="14" rx="3" fill="#39d353"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1188;0.1388;0.6188;0.6238;1"/></rect>
-    <rect x="510" y="78" width="14" height="14" rx="3" fill="#26a641"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1625;0.1825;0.6625;0.6675;1"/></rect>
-    <rect x="420" y="114" width="14" height="14" rx="3" fill="#39d353"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2063;0.2263;0.7063;0.7113;1"/></rect>
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg
+            dist/snake-dark.svg?palette=github-dark
+            dist/snake-purple.svg?color_snake=#a020f0&color_dots=#161b22,#0e4429,#006d32,#26a641,#39d353
 
-    <rect x="294" y="96" width="14" height="14" rx="3" fill="#39d353"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2813;0.3013;0.7813;0.7863;1"/></rect>
-    <rect x="222" y="42" width="14" height="14" rx="3" fill="#26a641"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3250;0.3450;0.8250;0.8300;1"/></rect>
-    <rect x="168" y="114" width="14" height="14" rx="3" fill="#39d353"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3688;0.3888;0.8688;0.8738;1"/></rect>
-    <rect x="96" y="60" width="14" height="14" rx="3" fill="#26a641"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4125;0.4325;0.9125;0.9175;1"/></rect>
-    <rect x="42" y="132" width="14" height="14" rx="3" fill="#39d353"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4563;0.4763;0.9563;0.9613;1"/></rect>
-  </g>
+      - name: Push to output branch
 
-  <!-- Snake Body -->
-  <g>
-    <g>
-      <rect x="-5" y="-5" width="10" height="10" rx="3" fill="#0e5821">
-        <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.815;0.825;0.890;0.900;1"/>
-      </rect>
-      <animateMotion dur="32s" begin="-30.74s" repeatCount="indefinite" calcMode="paced" path="M49 49 H139 V103 H85 V139 H229 V67 H193 V31 H319 V85 H283 V121 H391 V31 H481 V103 H445 V139 H571 V67 H535 V31 H661 V139 H607 V85 H517 V121 H409 V67 H355 V103 H247 V49 H175 V121 H121 V67 H67 V139 H31 V49 H49"/>
-    </g>
-
-    <g>
-      <rect x="-5.5" y="-5.5" width="11" height="11" rx="3" fill="#126b28">
-        <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.640;0.650;0.910;0.920;1"/>
-      </rect>
-      <animateMotion dur="32s" begin="-30.92s" repeatCount="indefinite" calcMode="paced" path="M49 49 H139 V103 H85 V139 H229 V67 H193 V31 H319 V85 H283 V121 H391 V31 H481 V103 H445 V139 H571 V67 H535 V31 H661 V139 H607 V85 H517 V121 H409 V67 H355 V103 H247 V49 H175 V121 H121 V67 H67 V139 H31 V49 H49"/>
-    </g>
-
-    <g>
-      <rect x="-5.75" y="-5.75" width="11.5" height="11.5" rx="3" fill="#197e30">
-        <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.465;0.475;0.930;0.940;1"/>
-      </rect>
-      <animateMotion dur="32s" begin="-31.10s" repeatCount="indefinite" calcMode="paced" path="M49 49 H139 V103 H85 V139 H229 V67 H193 V31 H319 V85 H283 V121 H391 V31 H481 V103 H445 V139 H571 V67 H535 V31 H661 V139 H607 V85 H517 V121 H409 V67 H355 V103 H247 V49 H175 V121 H121 V67 H67 V139 H31 V49 H49"/>
-    </g>
-
-    <g>
-      <rect x="-6" y="-6" width="12" height="12" rx="3" fill="#1f9238">
-        <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.290;0.300;0.950;0.960;1"/>
-      </rect>
-      <animateMotion dur="32s" begin="-31.28s" repeatCount="indefinite" calcMode="paced" path="M49 49 H139 V103 H85 V139 H229 V67 H193 V31 H319 V85 H283 V121 H391 V31 H481 V103 H445 V139 H571 V67 H535 V31 H661 V139 H607 V85 H517 V121 H409 V67 H355 V103 H247 V49 H175 V121 H121 V67 H67 V139 H31 V49 H49"/>
-    </g>
-
-    <g>
-      <rect x="-6.25" y="-6.25" width="12.5" height="12.5" rx="3" fill="#26a641">
-        <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.115;0.125;0.970;0.980;1"/>
-      </rect>
-      <animateMotion dur="32s" begin="-31.46s" repeatCount="indefinite" calcMode="paced" path="M49 49 H139 V103 H85 V139 H229 V67 H193 V31 H319 V85 H283 V121 H391 V31 H481 V103 H445 V139 H571 V67 H535 V31 H661 V139 H607 V85 H517 V121 H409 V67 H355 V103 H247 V49 H175 V121 H121 V67 H67 V139 H31 V49 H49"/>
-    </g>
-
-    <g>
-      <rect x="-6.5" y="-6.5" width="13" height="13" rx="3.5" fill="#2ec44d"/>
-      <animateMotion dur="32s" begin="-31.64s" repeatCount="indefinite" calcMode="paced" path="M49 49 H139 V103 H85 V139 H229 V67 H193 V31 H319 V85 H283 V121 H391 V31 H481 V103 H445 V139 H571 V67 H535 V31 H661 V139 H607 V85 H517 V121 H409 V67 H355 V103 H247 V49 H175 V121 H121 V67 H67 V139 H31 V49 H49"/>
-    </g>
-
-    <g>
-      <rect x="-6.75" y="-6.75" width="13.5" height="13.5" rx="3.5" fill="#39d353"/>
-      <animateMotion dur="32s" begin="-31.82s" repeatCount="indefinite" calcMode="paced" path="M49 49 H139 V103 H85 V139 H229 V67 H193 V31 H319 V85 H283 V121 H391 V31 H481 V103 H445 V139 H571 V67 H535 V31 H661 V139 H607 V85 H517 V121 H409 V67 H355 V103 H247 V49 H175 V121 H121 V67 H67 V139 H31 V49 H49"/>
-    </g>
-
-    <g filter="url(#glow)">
-      <rect x="-7" y="-7" width="14" height="14" rx="4" fill="#56e86b"/>
-      <animateMotion dur="32s" begin="0s" repeatCount="indefinite" calcMode="paced" path="M49 49 H139 V103 H85 V139 H229 V67 H193 V31 H319 V85 H283 V121 H391 V31 H481 V103 H445 V139 H571 V67 H535 V31 H661 V139 H607 V85 H517 V121 H409 V67 H355 V103 H247 V49 H175 V121 H121 V67 H67 V139 H31 V49 H49"/>
-    </g>
-  </g>
-</svg>
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          
