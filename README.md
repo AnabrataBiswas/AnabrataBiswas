@@ -69,16 +69,10 @@
 ## 🐍 Contribution Snake
 
 <div align="center">
-  <img src="https://komarev.com/ghpvc/?username=AnabrataBiswas&label=Profile%20Views&color=39d353&style=for-the-badge" alt="Profile Views" />
-</div>
-
-<br/>
-
-<div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AnabrataBiswas/AnabrataBiswas/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AnabrataBiswas/AnabrataBiswas/output/github-snake.svg" />
-    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/AnabrataBiswas/AnabrataBiswas/output/github-snake.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AnabrataBiswas/AnabrataBiswas/output/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AnabrataBiswas/AnabrataBiswas/output/snake.svg" />
+    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/AnabrataBiswas/AnabrataBiswas/output/snake.svg" />
   </picture>
 </div>
 
